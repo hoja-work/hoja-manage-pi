@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.2
+
+ADR-007: Hoja production (2026-12-01) deleted the Linear-compatible `issue*` GraphQL surface with no aliases, so every
+Hoja read and write from this package failed: `hoja_list`/`hoja_get`, filing, and `hoja_decision_ask`.
+
+- Synced `extensions/hoja-mode` and `.pi/lib/claw/hoja.ts` with Trebol `fbb4c58` (cloverinternational/trebol#486):
+  `tasks(filter: TaskFilter)`, `task(id:)`, `taskCreate(TaskCreateInput)` reading payload `.task`,
+  `taskUpdate(TaskUpdateInput)`; `buildIssueFilter` is now `buildTaskFilter`. `CommentCreateInput.issueId` is still
+  the live spelling and is unchanged. Upstream's `configured` getter and `teamId` on identifier lookups are not part of
+  that change and stay out.
+- `hoja_decision_ask`: `TaskDecisionCreateInput` takes `taskId`, not `issueId`. Test asserts the spelling.
+- `hoja_artifact_upload` is unchanged: the REST complete body still takes `issueId`.
+- Verified against the live schema (gqlcheck: 12 valid, 0 invalid) and a live list/get/create/child/update/comment/
+  Done/upload/decision/cancel/delete run on prod.
+
 ## 0.5.1
 
 HOJA-889: a Builder run on Fireworks DeepSeek (`accounts/fireworks/models/deepseek-v4p1-flash-1017`, HOJA-870) got

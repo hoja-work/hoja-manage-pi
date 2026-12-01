@@ -211,7 +211,7 @@ export function registerHojaDecision(pi: any, options: HojaDecisionOptions = {})
 			let binding: Record<string, unknown>;
 			try { binding = sessionBinding(ctxRef, env, options.version ?? piVersion()); }
 			catch (e) { return text({ error: (e as Error).message }, true); }
-			const issueId = String(params.task ?? "").trim();
+			const taskId = String(params.task ?? "").trim();
 			// HOJA-841: a person can never open a path on this box. Upload existing local media and swap in the URL;
 			// refuse whatever is still local (SVG/HTML, file://, localhost, absolute artifact paths).
 			if (Array.isArray(params.options) && params.options.length > MAX_OPTIONS) {
@@ -221,7 +221,7 @@ export function registerHojaDecision(pi: any, options: HojaDecisionOptions = {})
 			if (url && token) {
 				const client = artifactClient({ url, token, fetch: options.artifactFetch ?? (options.fetch as HttpFetch | undefined), cwd: cwdOf(ctxRef) });
 				const shown = { question: params.question, context: params.context, options: params.options };
-				const rewritten = await rewriteLocalMedia(client, shown, issueId || undefined);
+				const rewritten = await rewriteLocalMedia(client, shown, taskId || undefined);
 				params = { ...params, ...rewritten.args };
 				uploadErrors = rewritten.errors;
 			}
@@ -234,7 +234,7 @@ export function registerHojaDecision(pi: any, options: HojaDecisionOptions = {})
 				}, true);
 			}
 			const input = {
-				issueId,
+				taskId,
 				question: String(params.question ?? ""),
 				...(params.options?.length ? { options: params.options.map((o) => ({ ...(o.key ? { key: o.key } : {}), label: o.label, ...(o.description ? { description: o.description } : {}), ...(o.mediaUrl ? { mediaUrl: o.mediaUrl } : {}) })) } : {}),
 				...(params.context ? { context: params.context } : {}),
@@ -246,12 +246,12 @@ export function registerHojaDecision(pi: any, options: HojaDecisionOptions = {})
 			catch (e) { return text({ error: `Decision not created: ${(e as Error).message}` }, true); }
 			const decision = created?.decision;
 			if (!created?.success || !decision?.id) return text({ error: "Decision not created." }, true);
-			const record = { id: decision.id, question: input.question, sessionId: String(binding.sessionId), task: input.issueId };
+			const record = { id: decision.id, question: input.question, sessionId: String(binding.sessionId), task: input.taskId };
 			pi.appendEntry?.(DECISION_ENTRY, record);
 			delivery!.track(record);
 			status();
 			const waitS = Math.min(Math.max(0, Math.trunc(Number(params.wait_seconds ?? 0)) || 0), MAX_TOOL_WAIT_S);
-			const base = { decision: decision.id, task: input.issueId, expiresAt: decision.delivery?.expiresAt ?? undefined };
+			const base = { decision: decision.id, task: input.taskId, expiresAt: decision.delivery?.expiresAt ?? undefined };
 			if (waitS > 0) {
 				const ready = await delivery!.awaitReady([decision.id], waitS * 1000, { signal });
 				if (ready) {

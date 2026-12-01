@@ -140,6 +140,14 @@ describe("binding", () => {
 		expect(binding.answerers).toBeUndefined();
 	});
 
+	it("names the task with TaskDecisionCreateInput.taskId (ADR-007 deleted the issueId spelling)", async () => {
+		const h = setup();
+		await h.emit("session_start");
+		await ask(h, {});
+		expect(h.server.created[0]).toMatchObject({ taskId: "HOJA-1" });
+		expect(h.server.created[0]).not.toHaveProperty("issueId");
+	});
+
 	it("lets only the environment opt agent answerers in", () => {
 		const ctx = fakePi().ctx;
 		expect(sessionBinding(ctx, { HOJA_DECISION_ANSWERERS: "agents" }, "1").answerers).toEqual(["agents"]);

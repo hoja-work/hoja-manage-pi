@@ -102,7 +102,7 @@ export async function uploadFile(client: ArtifactClient, rawPath: string, opts: 
 	const title = opts.title?.trim() || filename;
 	const done = await json(await client.hojaFetch(begin.completeUrl ?? `${client.origin}/api/uploads/${begin.id}/complete`, {
 		method: "POST", headers: { "content-type": "application/json" },
-		body: JSON.stringify(opts.issue ? { issueId: opts.issue, title } : {}),
+		body: JSON.stringify(opts.issue ? { taskId: opts.issue, title } : {}),
 	}), `complete ${filename}`);
 	const url = String(done.url ?? begin.url ?? "");
 	const absoluteUrl = done.absoluteUrl ?? `${client.origin}${url}`;

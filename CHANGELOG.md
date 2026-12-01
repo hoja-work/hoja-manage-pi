@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.3
+
+ADR-007 P8: Hoja production renamed the last `issueId` spellings to `taskId` and keeps the old ones only as
+temporary, logged compatibility aliases (`p8 compat alias used`). This package sent two of them.
+
+- `.pi/lib/claw/hoja.ts`: `comment()` sends `CommentCreateInput.taskId` (synced with Trebol `1bc0064`,
+  cloverinternational/trebol#487). `extensions/hoja-mode` is unchanged upstream since `fbb4c58`.
+- `hoja_artifact_upload`: the REST `POST /api/uploads/<id>/complete` body is `{taskId, title}` (was `issueId`).
+  The tool's own `issue` parameter is unchanged.
+- Tests assert both wire names. Verified with gqlcheck and a live prod comment + upload run with no alias use logged.
+
 ## 0.5.2
 
 ADR-007: Hoja production (2026-12-01) deleted the Linear-compatible `issue*` GraphQL surface with no aliases, so every

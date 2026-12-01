@@ -45,7 +45,7 @@ function fakeDeployment(options: { putAuth?: boolean } = {}) {
 			return reply(200, {
 				id: m[1], url: `/api/uploads/${key}`, absoluteUrl: `https://acme.hoja.work/api/uploads/${key}`,
 				contentType: ext === "png" ? "image/png" : ext === "mp4" ? "video/mp4" : "application/pdf", size: stored.get(m[1])!.length,
-				...(body.issueId ? { attachment: { id: `att-${m[1]}`, title: body.title } } : {}),
+				...(body.taskId ? { attachment: { id: `att-${m[1]}`, title: body.title } } : {}),
 			});
 		}
 		return reply(404, { error: "not_found" });
@@ -86,7 +86,7 @@ describe("uploadFile", () => {
 		expect(JSON.parse(begin.body)).toEqual({ filename: "shot.png", size: 7, ttlDays: 7 });
 		expect(put.method).toBe("PUT");
 		expect(put.headers).toEqual({ "Content-Type": "image/png" });
-		expect(JSON.parse(complete.body)).toEqual({ issueId: "HOJA-1", title: "Before" });
+		expect(JSON.parse(complete.body)).toEqual({ taskId: "HOJA-1", title: "Before" });
 		expect(complete.headers.Authorization).toBe("Bearer tok");
 	});
 
@@ -153,7 +153,7 @@ describe("rewriteLocalMedia / localReferences", () => {
 		expect(uploaded).toHaveLength(2);
 		expect(args.context).toBe("See ![shot.png](https://acme.hoja.work/api/uploads/blob1.png) and again ![shot.png](https://acme.hoja.work/api/uploads/blob1.png), also [clip](https://acme.hoja.work/api/uploads/blob2.mp4). Not here: missing.png, src/app.ts");
 		expect(args.options[0].mediaUrl).toBe("https://acme.hoja.work/api/uploads/blob1.png");
-		expect(JSON.parse(d.calls.find((c) => c.url.endsWith("/complete"))!.body).issueId).toBe("HOJA-9");
+		expect(JSON.parse(d.calls.find((c) => c.url.endsWith("/complete"))!.body).taskId).toBe("HOJA-9");
 	});
 
 	it("finds what a person could never open, and ignores real URLs and cited source files", () => {

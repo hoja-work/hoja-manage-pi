@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.5.4
+
+HOJA-1038: a filed task, a rewritten task description and the completion evidence carry a visual brief artifact on
+Hoja, as Trebol does since `800f7ef` (cloverinternational/trebol#488). Hoja refuses the artifact on some servers, so the
+client retries once without it.
+
+- `extensions/hoja-mode/lifecycle.ts`, `extensions/hoja-mode/publish.ts`: replaced verbatim with Trebol `800f7ef`
+  (both were identical to `fbb4c58` before). Description rewrites re-send the brief; read-backs and comment digests
+  strip the server's artifact line first; the completion comment carries the evidence artifact.
+- `.pi/lib/claw/hoja.ts`: Trebol's `800f7ef` diff applied on top of the local copy (`git apply`). `buildTaskArtifact`,
+  `buildCompletionArtifact`, `stripArtifactLine`, `HojaArtifactRefusal` and the one-time retry without the artifact.
+  Local edits kept: no `configured` getter, and identifier lookups do not return `teamId`.
+- `.pi/test/tools/hoja-publish.test.ts`: Trebol's `800f7ef` test diff applied on top of the local copy. Its identifier
+  lookup test keeps the local no-`teamId` expectation.
+- `.pi/test/tools/hoja-mode.test.ts` and other hoja suites: unchanged.
+
 ## 0.5.3
 
 ADR-007 P8: Hoja production renamed the last `issueId` spellings to `taskId` and keeps the old ones only as

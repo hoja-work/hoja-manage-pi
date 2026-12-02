@@ -21,7 +21,7 @@ Extracted from `cloverinternational/trebol` at commit `e09781a` with `git filter
 | `packages/runtime/core` | `packages/runtime/core` |
 | `extensions/taskmanage` | `extensions/taskmanage` (Pi wrapper) |
 | `extensions/task-browser` | `extensions/task-browser` |
-| `extensions/hoja-mode` | `extensions/hoja-mode` (Hoja filing; synced to `fbb4c58`; `.pi/lib/claw/hoja.ts` to `1bc0064`) |
+| `extensions/hoja-mode` | `extensions/hoja-mode` (Hoja filing; synced to `800f7ef`; `.pi/lib/claw/hoja.ts` to `800f7ef`, patched, see CHANGELOG 0.5.4) |
 | `.pi/test/tools/hoja-*.test.ts` | `.pi/test/tools/hoja-*.test.ts` (6 suites) |
 | `.pi/lib/**` | runtime, policy, ui, tools and claw helpers the above import |
 | `src/extension/index.ts` | **new** — single entry composing the extensions |

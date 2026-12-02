@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.5.4
+
+HOJA-1038: a filed task and its completion comment carry a brief the app lays out (a `kind: "component"` artifact with
+JSON content, not an HTML page), as Trebol does since `a2a445ea` (cloverinternational/trebol#489, which replaced the
+HTML page from #488). A rewritten task description carries the brief too. Hoja refuses the artifact on some servers, so
+the client retries once without it.
+
+- `extensions/hoja-mode/lifecycle.ts`, `extensions/hoja-mode/publish.ts`: replaced verbatim with Trebol `800f7ef`
+  (both were identical to `fbb4c58` before, and #489 does not touch them). Description rewrites re-send the brief;
+  read-backs and comment digests strip the server's artifact line first; the completion comment carries the evidence brief.
+- `.pi/lib/claw/hoja.ts`: Trebol's `a2a445ea` diff against `800f7ef` applied on top of the local copy (`git apply`).
+  `buildTaskArtifact`, `buildCompletionArtifact` (a brief from `fitBriefContent`, at most 24,000 bytes), `stripArtifactLine`,
+  `HojaArtifactRefusal` and the one-time retry without the artifact. Local edits kept: no `configured` getter, and
+  identifier lookups do not return `teamId`.
+- `.pi/test/tools/hoja-publish.test.ts`: Trebol's `a2a445ea` test diff against `800f7ef` applied on top of the local copy.
+  Its identifier lookup test keeps the local no-`teamId` expectation.
+- `.pi/test/tools/hoja-mode.test.ts` and other hoja suites: unchanged.
+
 ## 0.5.3
 
 ADR-007 P8: Hoja production renamed the last `issueId` spellings to `taskId` and keeps the old ones only as
